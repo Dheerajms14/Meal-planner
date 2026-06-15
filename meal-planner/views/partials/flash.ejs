@@ -1,0 +1,6 @@
+<% if (successMsg && successMsg.length > 0) { %>
+  <div class="flash flash-success animate-in"><%= successMsg[0] %></div>
+<% } %>
+<% if (errorMsg && errorMsg.length > 0) { %>
+  <div class="flash flash-error animate-in"><%= errorMsg[0] %></div>
+<% } %>

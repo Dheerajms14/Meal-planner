@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner — Shopping Lists</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<%- include('partials/navbar', { page: page }) %>
+
+<div class="page-wrapper">
+
+<%- include('partials/flash') %>
+  <div class="section-header animate-in">
+    <div>
+      <div class="page-title">Shopping Lists</div>
+      <div class="page-subtitle"><%= shoppingLists.length %> list<%= shoppingLists.length !== 1 ? 's' : '' %></div>
+    </div>
+    <a href="/shopping-lists/add" class="btn btn-primary">+ New List</a>
+  </div>
+
+  <% if (shoppingLists && shoppingLists.length > 0) { %>
+    <div class="cards-grid animate-in">
+      <% shoppingLists.forEach(list => { %>
+        <div class="card">
+          <div class="card-header-bar" style="background: linear-gradient(90deg, var(--sage), #48bb78, transparent);"></div>
+          <div class="card-body">
+            <div class="card-title"><%= list.name %></div>
+            <% 
+              const items = list.items ? list.items.split('\n').filter(i => i.trim()) : [];
+            %>
+            <div class="card-desc" style="margin-bottom:0.75rem;"><%= items.length %> item<%= items.length !== 1 ? 's' : '' %></div>
+
+            <% if (items.length > 0) { %>
+              <ul class="shopping-items-list" id="list-<%= list.id %>">
+                <% items.forEach((item, idx) => { %>
+                  <li class="shopping-item" data-id="<%= idx %>">
+                    <div class="shopping-item-check" onclick="toggleItem(this)">✓</div>
+                    <span><%= item.trim() %></span>
+                  </li>
+                <% }) %>
+              </ul>
+            <% } %>
+          </div>
+          <div class="card-footer">
+            <a href="/shopping-lists/update/<%= list.id %>" class="btn btn-edit btn-sm">Edit</a>
+            <form action="/shopping-lists/delete/<%= list.id %>" method="POST" style="margin:0;" onsubmit="return confirm('Delete this shopping list?')">
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state animate-in">
+      <span class="empty-icon">🛒</span>
+      <h3>No shopping lists yet</h3>
+      <p>Create shopping lists to stay organised on your grocery runs.</p>
+      <a href="/shopping-lists/add" class="btn btn-primary btn-lg">+ Create First List</a>
+    </div>
+  <% } %>
+</div>
+
+<script>
+function toggleItem(checkEl) {
+  const item = checkEl.closest('.shopping-item');
+  item.classList.toggle('checked');
+}
+</script>
+
+<%- include('partials/footer') %>
+</body>
+</html>

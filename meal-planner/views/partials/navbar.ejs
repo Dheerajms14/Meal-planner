@@ -1,0 +1,36 @@
+<nav class="navbar">
+  <a href="/" class="navbar-brand">
+    <span class="brand-icon">🍽️</span>
+    <span class="brand-text">Meal Planner</span>
+  </a>
+  <ul class="navbar-nav">
+    <li>
+      <a href="/" class="nav-link <%= page === 'home' ? 'active' : '' %>">
+        <span class="nav-icon">⌂</span>
+        <span>Dashboard</span>
+      </a>
+    </li>
+    <li>
+      <a href="/recipes" class="nav-link <%= page === 'recipes' ? 'active' : '' %>">
+        <span class="nav-icon">✦</span>
+        <span>Recipes</span>
+      </a>
+    </li>
+    <li>
+      <a href="/shopping-lists" class="nav-link <%= page === 'shopping' ? 'active' : '' %>">
+        <span class="nav-icon">◎</span>
+        <span>Shopping</span>
+      </a>
+    </li>
+    <li>
+      <a href="/meals/add" class="nav-link nav-cta">+ Add Meal</a>
+    </li>
+  </ul>
+  <% if (currentUser) { %>
+  <div class="navbar-user">
+    <span class="user-avatar">👤</span>
+    <span class="user-name"><%= currentUser.username %></span>
+    <a href="/auth/logout" class="btn btn-logout btn-sm">Sign out</a>
+  </div>
+  <% } %>
+</nav>

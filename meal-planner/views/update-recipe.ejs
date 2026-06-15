@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner — Edit Recipe</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<%- include('partials/navbar', { page: page }) %>
+
+<div class="page-wrapper">
+
+<%- include('partials/flash') %>
+  <div class="page-header">
+    <a href="/recipes" class="btn btn-secondary btn-sm" style="margin-bottom:1rem;">← Back to Recipe Book</a>
+  </div>
+
+  <div class="form-card animate-in">
+    <div class="form-card-header">
+      <h2>✏️ Edit Recipe</h2>
+      <p>Update "<%= recipe.name %>"</p>
+    </div>
+
+    <form action="/recipes/update/<%= recipe.id %>" method="POST">
+      <div class="form-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Recipe Name <span>*</span></label>
+            <input type="text" name="name" class="form-control" value="<%= recipe.name %>" required>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Description <span>*</span></label>
+            <textarea name="description" class="form-control" rows="2" required><%= recipe.description %></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-control">
+              <% ['Breakfast','Main Course','Side Dish','Soup','Salad','Dessert','Snack','Beverage','Other'].forEach(cat => { %>
+                <option value="<%= cat %>" <%= recipe.category === cat ? 'selected' : '' %>><%= cat %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Servings</label>
+            <input type="text" name="servings" class="form-control" value="<%= recipe.servings || '' %>">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Prep Time</label>
+            <input type="text" name="prep_time" class="form-control" value="<%= recipe.prep_time || '' %>">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Cook Time</label>
+            <input type="text" name="cook_time" class="form-control" value="<%= recipe.cook_time || '' %>">
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Ingredients <span>*</span></label>
+            <textarea name="ingredients" class="form-control" rows="5" required><%= recipe.ingredients %></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Instructions <span>*</span></label>
+            <textarea name="instructions" class="form-control" rows="6" required><%= recipe.instructions %></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg">💾 Save Changes</button>
+        <a href="/recipes" class="btn btn-secondary btn-lg">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

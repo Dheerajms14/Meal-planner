@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner — Add Recipe</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<%- include('partials/navbar', { page: page }) %>
+
+<div class="page-wrapper">
+
+<%- include('partials/flash') %>
+  <div class="page-header">
+    <a href="/recipes" class="btn btn-secondary btn-sm" style="margin-bottom:1rem;">← Back to Recipe Book</a>
+  </div>
+
+  <div class="form-card animate-in">
+    <div class="form-card-header">
+      <h2>📝 Add a New Recipe</h2>
+      <p>Save a recipe to your personal recipe book</p>
+    </div>
+
+    <form action="/recipes/add" method="POST">
+      <div class="form-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Recipe Name <span>*</span></label>
+            <input type="text" name="name" class="form-control" placeholder="e.g. Classic Pasta Carbonara" required>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Description <span>*</span></label>
+            <textarea name="description" class="form-control" rows="2" placeholder="A short description of this recipe..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-control">
+              <option value="Breakfast">🌅 Breakfast</option>
+              <option value="Main Course" selected>🍽️ Main Course</option>
+              <option value="Side Dish">🥗 Side Dish</option>
+              <option value="Soup">🍜 Soup</option>
+              <option value="Salad">🥙 Salad</option>
+              <option value="Dessert">🍰 Dessert</option>
+              <option value="Snack">🍎 Snack</option>
+              <option value="Beverage">🥤 Beverage</option>
+              <option value="Other">🍴 Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Servings</label>
+            <input type="text" name="servings" class="form-control" placeholder="e.g. 4 servings">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Prep Time</label>
+            <input type="text" name="prep_time" class="form-control" placeholder="e.g. 15 min">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Cook Time</label>
+            <input type="text" name="cook_time" class="form-control" placeholder="e.g. 30 min">
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Ingredients <span>*</span></label>
+            <textarea name="ingredients" class="form-control" rows="5" placeholder="List ingredients, one per line:&#10;2 cups flour&#10;1 cup milk&#10;3 eggs..." required></textarea>
+            <div class="form-hint">List each ingredient on a separate line for best readability.</div>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Instructions <span>*</span></label>
+            <textarea name="instructions" class="form-control" rows="6" placeholder="Step-by-step instructions:&#10;1. Preheat oven to 350°F&#10;2. Mix dry ingredients..." required></textarea>
+            <div class="form-hint">Number each step for clarity.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg">✅ Save Recipe</button>
+        <a href="/recipes" class="btn btn-secondary btn-lg">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

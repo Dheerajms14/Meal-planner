@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner — Edit Shopping List</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<%- include('partials/navbar', { page: page }) %>
+
+<div class="page-wrapper">
+
+<%- include('partials/flash') %>
+  <div class="page-header">
+    <a href="/shopping-lists" class="btn btn-secondary btn-sm" style="margin-bottom:1rem;">← Back to Shopping Lists</a>
+  </div>
+
+  <div class="form-card animate-in">
+    <div class="form-card-header" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">
+      <h2>✏️ Edit Shopping List</h2>
+      <p>Update "<%= shoppingList.name %>"</p>
+    </div>
+
+    <form action="/shopping-lists/update/<%= shoppingList.id %>" method="POST">
+      <div class="form-body">
+        <div class="form-group">
+          <label class="form-label">List Name <span>*</span></label>
+          <input type="text" name="name" class="form-control" value="<%= shoppingList.name %>" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Items <span>*</span></label>
+          <textarea name="items" class="form-control" rows="10" required><%= shoppingList.items %></textarea>
+          <div class="form-hint">One item per line.</div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success btn-lg">💾 Save Changes</button>
+        <a href="/shopping-lists" class="btn btn-secondary btn-lg">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

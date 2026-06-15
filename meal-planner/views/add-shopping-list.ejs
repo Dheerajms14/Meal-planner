@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner — Add Shopping List</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<%- include('partials/navbar', { page: page }) %>
+
+<div class="page-wrapper">
+
+<%- include('partials/flash') %>
+  <div class="page-header">
+    <a href="/shopping-lists" class="btn btn-secondary btn-sm" style="margin-bottom:1rem;">← Back to Shopping Lists</a>
+  </div>
+
+  <div class="form-card animate-in">
+    <div class="form-card-header" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">
+      <h2>🛒 Create Shopping List</h2>
+      <p>Build a grocery list for your upcoming meals</p>
+    </div>
+
+    <form action="/shopping-lists/add" method="POST">
+      <div class="form-body">
+        <div class="form-group">
+          <label class="form-label">List Name <span>*</span></label>
+          <input type="text" name="name" class="form-control" placeholder="e.g. Weekly Groceries, Thursday Shop..." required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Items <span>*</span></label>
+          <textarea name="items" class="form-control" rows="10" placeholder="Add items, one per line:&#10;2x Chicken breasts&#10;Olive oil&#10;Garlic (1 head)&#10;Cherry tomatoes&#10;Fresh basil..." required></textarea>
+          <div class="form-hint">Enter each item on a new line. You can tick them off when shopping!</div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success btn-lg">✅ Create List</button>
+        <a href="/shopping-lists" class="btn btn-secondary btn-lg">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

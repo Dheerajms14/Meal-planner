@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner — Recipe Book</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<%- include('partials/navbar', { page: page }) %>
+
+<div class="page-wrapper">
+
+<%- include('partials/flash') %>
+  <div class="section-header animate-in">
+    <div>
+      <div class="page-title">Recipe Book</div>
+      <div class="page-subtitle"><%= recipes.length %> recipe<%= recipes.length !== 1 ? 's' : '' %> saved</div>
+    </div>
+    <a href="/recipes/add" class="btn btn-primary">+ Add Recipe</a>
+  </div>
+
+  <% if (recipes && recipes.length > 0) { %>
+    <div class="cards-grid animate-in">
+      <% recipes.forEach(recipe => { %>
+        <div class="card">
+          <div class="card-header-bar" style="background: linear-gradient(90deg, var(--sage), #38a169, transparent);"></div>
+          <div class="card-body">
+            <div class="card-title"><%= recipe.name %></div>
+            <div class="card-desc"><%= recipe.description %></div>
+
+            <div class="card-meta">
+              <% if (recipe.category) { %><span class="badge badge-orange"><%= recipe.category %></span><% } %>
+              <% if (recipe.servings) { %><span class="badge badge-green"><%= recipe.servings %> servings</span><% } %>
+              <% if (recipe.prep_time) { %><span class="badge badge-blue">Prep: <%= recipe.prep_time %></span><% } %>
+              <% if (recipe.cook_time) { %><span class="badge badge-gray">Cook: <%= recipe.cook_time %></span><% } %>
+            </div>
+
+            <% if (recipe.ingredients) { %>
+              <div class="recipe-detail">
+                <div class="recipe-detail-title">Ingredients</div>
+                <div class="recipe-detail-content"><%= recipe.ingredients %></div>
+              </div>
+            <% } %>
+
+            <% if (recipe.instructions) { %>
+              <div class="recipe-detail" style="margin-top:0.5rem;">
+                <div class="recipe-detail-title">Instructions</div>
+                <div class="recipe-detail-content"><%= recipe.instructions %></div>
+              </div>
+            <% } %>
+          </div>
+          <div class="card-footer">
+            <a href="/recipes/update/<%= recipe.id %>" class="btn btn-edit btn-sm">Edit</a>
+            <form action="/recipes/delete/<%= recipe.id %>" method="POST" style="margin:0;" onsubmit="return confirm('Delete this recipe?')">
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state animate-in">
+      <span class="empty-icon">📖</span>
+      <h3>Your recipe book is empty</h3>
+      <p>Save your favourite recipes to use them when planning meals.</p>
+      <a href="/recipes/add" class="btn btn-primary btn-lg">+ Add Your First Recipe</a>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

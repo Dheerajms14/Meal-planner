@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner — Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<%- include('partials/navbar', { page: page }) %>
+
+<div class="page-wrapper">
+
+<%- include('partials/flash') %>
+
+  <!-- Hero -->
+  <div class="hero animate-in">
+    <h1>Plan meals<br><span>beautifully.</span></h1>
+    <p>Your weekly meal calendar, recipe book, and shopping lists — all in one refined space.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid animate-in">
+    <div class="stat-card">
+      <div class="stat-icon orange">🍱</div>
+      <div>
+        <div class="stat-value"><%= meals.length %></div>
+        <div class="stat-label">Meals Planned</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">📅</div>
+      <div>
+        <div class="stat-value"><%= Object.values(mealsByDay).filter(d => d.length > 0).length %></div>
+        <div class="stat-label">Days Covered</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue">📖</div>
+      <div>
+        <div class="stat-value"><a href="/recipes">Recipes</a></div>
+        <div class="stat-label">Recipe Book</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple">🛒</div>
+      <div>
+        <div class="stat-value"><a href="/shopping-lists">Lists</a></div>
+        <div class="stat-label">Shopping Lists</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weekly Calendar -->
+  <div class="section-header animate-in">
+    <div class="section-title">This Week's Meal Plan</div>
+    <a href="/meals/add" class="btn btn-primary btn-sm">+ Add Meal</a>
+  </div>
+
+  <div class="week-calendar animate-in">
+    <% const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']; %>
+    <% days.forEach(day => { %>
+      <div class="day-col">
+        <div class="day-header">
+          <div class="day-name"><%= day.slice(0,3) %></div>
+        </div>
+        <% if (mealsByDay[day] && mealsByDay[day].length > 0) { %>
+          <div class="day-meals">
+            <% mealsByDay[day].forEach(meal => { %>
+              <div class="day-meal-item">
+                <div><%= meal.name %></div>
+                <% if (meal.meal_time) { %><div class="day-meal-time"><%= meal.meal_time %></div><% } %>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="day-empty">No meals<br>planned</div>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+
+  <!-- All Meals -->
+  <div class="section-header animate-in" style="margin-top:2.5rem;">
+    <div class="section-title">All Planned Meals</div>
+    <a href="/meals/add" class="btn btn-primary btn-sm">+ Add Meal</a>
+  </div>
+
+  <% if (meals && meals.length > 0) { %>
+    <div class="cards-grid animate-in">
+      <% meals.forEach(meal => { %>
+        <div class="card">
+          <div class="card-header-bar"></div>
+          <div class="card-body">
+            <div class="card-title"><%= meal.name %></div>
+            <div class="card-desc"><%= meal.description %></div>
+            <div class="card-meta">
+              <% if (meal.category) { %><span class="badge badge-orange"><%= meal.category %></span><% } %>
+              <% if (meal.day_of_week) { %><span class="badge badge-blue"><%= meal.day_of_week %></span><% } %>
+              <% if (meal.meal_time) { %><span class="badge badge-green"><%= meal.meal_time %></span><% } %>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="/meals/update/<%= meal.id %>" class="btn btn-edit btn-sm">Edit</a>
+            <form action="/meals/delete/<%= meal.id %>" method="POST" style="margin:0;" onsubmit="return confirm('Delete this meal?')">
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state animate-in">
+      <span class="empty-icon">🥗</span>
+      <h3>No meals planned yet</h3>
+      <p>Start building your meal plan for the week ahead.</p>
+      <a href="/meals/add" class="btn btn-primary btn-lg">+ Add Your First Meal</a>
+    </div>
+  <% } %>
+
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

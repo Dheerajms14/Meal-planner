@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner — Add Meal</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<%- include('partials/navbar', { page: page }) %>
+
+<div class="page-wrapper">
+
+<%- include('partials/flash') %>
+  <div class="page-header">
+    <a href="/" class="btn btn-secondary btn-sm" style="margin-bottom:1rem;">← Back to Dashboard</a>
+  </div>
+
+  <div class="form-card animate-in">
+    <div class="form-card-header">
+      <h2>🍱 Add a New Meal</h2>
+      <p>Schedule a meal into your weekly plan</p>
+    </div>
+
+    <form action="/meals/add" method="POST">
+      <div class="form-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Meal Name <span>*</span></label>
+            <input type="text" name="name" class="form-control" placeholder="e.g. Grilled Chicken Salad" required>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Description <span>*</span></label>
+            <textarea name="description" class="form-control" rows="3" placeholder="Brief description of this meal..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-control">
+              <option value="Breakfast">🌅 Breakfast</option>
+              <option value="Lunch" selected>☀️ Lunch</option>
+              <option value="Dinner">🌙 Dinner</option>
+              <option value="Snack">🍎 Snack</option>
+              <option value="Dessert">🍰 Dessert</option>
+              <option value="Other">🍽️ Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Meal Time</label>
+            <select name="meal_time" class="form-control">
+              <option value="Breakfast">Morning — Breakfast</option>
+              <option value="Morning Snack">Morning Snack</option>
+              <option value="Lunch" selected>Midday — Lunch</option>
+              <option value="Afternoon Snack">Afternoon Snack</option>
+              <option value="Dinner">Evening — Dinner</option>
+              <option value="Night Snack">Night Snack</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Day of the Week</label>
+            <select name="day_of_week" class="form-control">
+              <option value="">— No specific day —</option>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+            <div class="form-hint">Assign this meal to a day to show it on the weekly calendar.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg">✅ Add Meal</button>
+        <a href="/" class="btn btn-secondary btn-lg">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>
